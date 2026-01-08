@@ -23,5 +23,13 @@ module FranzKafka
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    config.kafka_topics = %w[topic1 topic2 topic3]
+
+    # Configure generators to use RSpec instead of Minitest
+    config.generators do |g|
+      g.test_framework :rspec
+      g.system_tests nil
+    end
   end
 end

@@ -1,0 +1,29 @@
+<h1>Control Panel</h1>
+
+<% if notice.present? %>
+  <p style="color: green"><%= notice %></p>
+<% end %>
+
+<p>This page lets you produce demo messages to Kafka topics</p>
+
+<div>
+  <%= form_with url: produce_pages_path, method: :post do %>
+    <div>
+      <% @topics.each do |topic| %>
+        <%= radio_button_tag "topic", topic, checked: @topic == topic %>
+        <%= label_tag "topic_#{topic}", topic %><br>
+      <% end %>
+      <div>
+        <p><%= label_tag "Payload" %></p>
+        <%= text_area_tag "payload", @payload, cols: 80, rows: 10 %>
+      </div>
+    </div>
+    <p>
+      <%= submit_tag "Produce" %>
+    </p>
+  <% end %>
+  <p>
+    After clicking, keep your Karafka server running to see
+    consumption logs in Rails log output.
+  </p>
+</div>
