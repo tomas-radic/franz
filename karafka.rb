@@ -3,7 +3,7 @@
 class KarafkaApp < Karafka::App
   setup do |config|
     config.kafka = { 'bootstrap.servers': '127.0.0.1:9092' }
-    config.client_id = "franz-kafka-#{Process.pid}-#{Socket.gethostname}"
+    config.client_id = "franz-#{Process.pid}-#{Socket.gethostname}"
 
     # IMPORTANT: Customize this group_id with your application name.
     # The group_id should be unique per application to properly track message consumption.
@@ -16,7 +16,7 @@ class KarafkaApp < Karafka::App
     #
     # For more details on consumer groups and routing configuration, please refer to the
     # Karafka documentation: https://karafka.io/docs
-    config.group_id = 'franz-kafka_consumer'
+    config.group_id = 'franz_consumer'
     # Recreate consumers with each batch. This will allow Rails code reload to work in the
     # development mode. Otherwise Karafka process would not be aware of code changes
     config.consumer_persistence = !Rails.env.development?
