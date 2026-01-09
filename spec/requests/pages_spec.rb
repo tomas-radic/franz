@@ -12,11 +12,14 @@ RSpec.describe "Pages", type: :request do
   end
 
   describe "POST /produce" do
-    subject { post produce_pages_path, params: { topic: "topic", payload: "payload" } }
+    subject do
+      post produce_pages_path,
+           params: { topic: "topic", payload: "payload", message_count: 2 }
+    end
 
     it "returns http success" do
       expect(KafkaProducer)
-        .to(receive(:publish).with(topic: "topic", payload: "payload"))
+        .to(receive(:publish).twice)
 
       subject
 

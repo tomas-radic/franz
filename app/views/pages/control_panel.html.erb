@@ -1,9 +1,5 @@
 <h1>Control Panel</h1>
 
-<% if notice.present? %>
-  <p style="color: green"><%= notice %></p>
-<% end %>
-
 <p>This page lets you produce demo messages to Kafka topics</p>
 
 <div>
@@ -17,11 +13,20 @@
         <p><%= label_tag "Payload" %></p>
         <%= text_area_tag "payload", @payload, cols: 80, rows: 10 %>
       </div>
+      <%= label_tag "Count of messages to produce" %><br>
+      <% PagesController::MESSAGE_COUNT_OPTIONS.each do |count| %>
+        <%= radio_button_tag "message_count", count,
+                             checked: count == PagesController::MESSAGE_COUNT_OPTIONS.min %>
+        <%= label_tag "message_count_#{count}", count %>
+      <% end %>
     </div>
     <p>
       <%= submit_tag "Produce" %>
     </p>
-  <% end %>
+    <% if notice.present? %>
+      <p style="color: green"><%= notice %></p>
+    <% end %>
+<% end %>
   <p>
     After clicking, keep your Karafka server running to see
     consumption logs in Rails log output.
