@@ -8,3 +8,16 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+:root {
+    --environment-color: #E5E5E5;
+    --primary1-color: #B03523;
+}
+
+html {
+    background-color: var(--environment-color);
+}
+
+.color-primary1 {
+    color: var(--primary1-color);
+}
