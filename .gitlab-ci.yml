@@ -1,0 +1,37 @@
+image: ruby:4.0
+
+stages:
+  - lint
+  - test
+
+variables:
+  BUNDLE_PATH: vendor/bundle
+  BUNDLE_WITHOUT: production
+  RAILS_ENV: test
+
+cache:
+  paths:
+    - vendor/bundle
+
+before_script:
+  - ruby -v
+  - bundle config set path 'vendor/bundle'
+  - bundle install -j $(nproc)
+
+rubocop:
+  stage: lint
+  script:
+    - bundle exec rubocop
+
+brakeman:
+  stage: lint
+  script:
+    - bundle exec brakeman
+
+rspec:
+  stage: test
+  script:
+#    - bundle exec rails db:test:prepare
+    - bundle exec rails tailwindcss:build
+    - bundle exec rspec
+  
