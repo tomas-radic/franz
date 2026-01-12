@@ -1,5 +1,5 @@
 class PagesController < ApplicationController
-  MESSAGE_COUNT_OPTIONS = [1, 10, 30, 40, 50].freeze
+  MESSAGE_COUNT_OPTIONS = [ 1, 10, 30, 40, 50 ].freeze
 
   def control_panel
     @topics = Rails.configuration.kafka_topics

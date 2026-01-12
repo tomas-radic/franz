@@ -80,7 +80,7 @@ class KarafkaApp < Karafka::App
     #   # config(partitions: 2, 'cleanup.policy': 'compact')
     #   consumer ExampleConsumer
     # end
-    
+
     # Custom topics
     # By default Karafka uses JSON deserializer. When you want to accept plain text
     # (e.g., submitting "Hello 1" from the UI), configure a Null deserializer so
