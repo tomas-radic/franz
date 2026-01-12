@@ -23,6 +23,11 @@ rubocop:
   script:
     - bundle exec rubocop
 
+brakeman:
+  stage: lint
+  script:
+    - bundle exec brakeman
+
 rspec:
   stage: test
   script:
