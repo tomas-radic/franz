@@ -26,6 +26,5 @@ rubocop:
 rspec:
   stage: test
   script:
-    - bundle exec rails db:test:prepare
     - bundle exec rspec
   
