@@ -16,7 +16,6 @@ Before running the application, ensure you have the following installed:
 
 - **Ruby**: 3.2+ (as specified in `.ruby-version` or `Gemfile`)
 - **Docker & Docker Compose**: For running the infrastructure (Kafka, Redis, etc.)
-- **SQLite3**: For the Rails database.
 
 ## Getting Started
 
@@ -40,13 +39,13 @@ docker-compose up -d
 
 You can verify that Kafka is running by visiting the Kafka UI at [http://localhost:8080](http://localhost:8080).
 
-### 3. Initialize the Database
+### 3. Configuration
 
-Setup the local SQLite database:
+**Kafka topics**:
+You can find kafka topics configuration in `config/application.rb` under `config.kafka_topics` key.
 
-```bash
-bin/rails db:prepare
-```
+`config.kafka_topics = %w[topic1 topic2 topic3]`
+
 
 ### 4. Run the Application
 
