@@ -1,33 +1,34 @@
 class PagesController < ApplicationController
   MESSAGE_COUNT_OPTIONS = [ 1, 10, 30, 40, 50 ].freeze
+  RANDOM_TOPIC_LABEL = "Random".freeze
 
   def control_panel
-    @topics = Rails.configuration.kafka_topics
+    @topics = Rails.configuration.kafka_topics + [ RANDOM_TOPIC_LABEL ]
 
     @topic = flash[:topic].presence || params[:topic].presence || @topics.first
-    @payload = Faker::Lorem.sentence
+    @payload = flash[:payload].presence || Faker::Lorem.sentence
   end
 
   def produce
-    now = Time.current
     count = messages_to_produce
     @topic = params[:topic]
-    @payload = params[:payload]
-    @payload ||= { topic: @topic, at: now }
+    @payload = params[:payload].presence || Faker::Lorem.sentence
 
-    Rails.logger.info("PRODUCING messages (#{count}) to topic #{@topic}")
+    Rails.logger.info("PRODUCING messages (#{count}) to #{@topic} topic")
 
-    count.times do |i|
+    count.times do
+      topic = @topic != RANDOM_TOPIC_LABEL ? @topic : Rails.configuration.kafka_topics.sample
       KafkaProducer.publish(
-        topic: @topic,
-        payload: sequenced_payload(i + 1, now))
+        topic: topic,
+        payload: payload_with_time)
     end
 
-    # Preserve topic after redirect
+    # Preserve params after redirect
     flash[:topic] = @topic
+    flash[:payload] = @payload
 
     redirect_to pages_control_panel_path,
-                notice: "Produced messages (#{count}) to #{@topic}"
+                notice: "Produced messages (#{count}) to #{@topic} topic"
   end
 
   private
@@ -38,11 +39,7 @@ class PagesController < ApplicationController
     mtp
   end
 
-  def sequenced_payload(sequence, timestamp)
-    if @payload.is_a?(Hash)
-      @payload.merge(sequence: sequence).to_s
-    else
-      "[#{sequence} - #{timestamp}] #{@payload}"
-    end
+  def payload_with_time
+    "[#{Time.current.to_f}] - #{@payload}"
   end
 end
