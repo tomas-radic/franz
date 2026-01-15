@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   root "pages#control_panel"
   get "pages/control_panel"
-  post "pages/produce", to: "pages#produce", as: :produce_pages
+  post "pages/produce", to: "pages#produce", as: :produce
+  post "pages/start_producer", to: "pages#start_producer", as: :start_producer
+  post "pages/stop_producer", to: "pages#stop_producer", as: :stop_producer
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

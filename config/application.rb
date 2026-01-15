@@ -24,6 +24,8 @@ module Franz
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
+    config.active_job.queue_adapter = :sidekiq
+
     config.kafka_topics = %w[topic1 topic2 topic3]
 
     # Configure generators to use RSpec instead of Minitest

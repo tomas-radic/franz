@@ -25,7 +25,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
-gem "solid_queue"
+# gem "solid_queue"
 gem "solid_cable"
 
 # Reduces boot times through caching; required in config/boot.rb
@@ -40,9 +40,8 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 
-# TODO: Add Redis and Sidekiq for background processing later if needed
-# gem "redis"
-# gem "sidekiq"
+gem "redis"
+gem "sidekiq"
 gem "karafka", ">= 2.5.0"
 gem "faker"
 gem "tailwindcss-rails", "~> 4.4"
