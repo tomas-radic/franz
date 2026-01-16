@@ -18,18 +18,36 @@ RSpec.describe "Pages", type: :request do
       {
         "topic" => "topic3",
         "payload" => "Quam consequuntur molestias ex.",
-        "nr_messages_in_group" => "3",
-        "groups_per_second" => "2"
+        "production_strategy" => "produce_many_sync",
+        "messages_per_group" => "3",
+        "productions_per_second" => "2",
+        "flush_threshold_seconds" => "10",
+        "flush_threshold_count" => "1000",
+        "flush_type" => "flush_async"
       }
     end
 
     it "triggers job and redirects" do
-      expect(KafkaProducerJob).to receive(:start!)
-      expect(KafkaProducerJob).to(
+      expect(BaseProducerJob).to receive(:started?).and_return(false)
+      expect(BaseProducerJob).to receive(:start!)
+      expect(ProduceManySyncJob).to(
         receive(:perform_later).with(
           { topic: "topic3", payload: { content: params["payload"] }.to_json },
-          nr_messages_in_group: params["nr_messages_in_group"].to_i,
-          per_second: params["groups_per_second"].to_i))
+          messages_per_group: params["messages_per_group"].to_i,
+          per_second: params["productions_per_second"].to_i,
+          flush_threshold_seconds: params["flush_threshold_seconds"].to_i,
+          flush_threshold_count: params["flush_threshold_count"].to_i,
+          flush_type: params["flush_type"]))
+
+      subject
+
+      expect(response).to redirect_to(pages_control_panel_path)
+    end
+
+    it "does not trigger if already started" do
+      expect(BaseProducerJob).to receive(:started?).and_return(true)
+      expect(BaseProducerJob).not_to receive(:start!)
+      expect(ProduceManySyncJob).not_to(receive(:perform_later))
 
       subject
 
@@ -44,13 +62,17 @@ RSpec.describe "Pages", type: :request do
       {
         "topic" => "topic3",
         "payload" => "Quam consequuntur molestias ex.",
-        "nr_messages_in_group" => "3",
-        "groups_per_second" => "2"
+        "production_strategy" => "produce_many_sync",
+        "messages_per_group" => "3",
+        "productions_per_second" => "2",
+        "flush_threshold_seconds" => "10",
+        "flush_threshold_count" => "1000",
+        "flush_type" => "flush_async"
       }
     end
 
-    it "triggers job and redirects" do
-      expect(KafkaProducerJob).to receive(:stop!)
+    it "stops job and redirects" do
+      expect(BaseProducerJob).to receive(:stop!)
 
       subject
 

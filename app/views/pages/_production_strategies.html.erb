@@ -1,0 +1,41 @@
+<h2 class="font-semibold mb-2">Strategy</h2>
+<% produce_sync = "produce_sync" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "production_strategy", produce_sync, checked: @production_strategy == produce_sync, id: "production_strategy_#{produce_sync}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{produce_sync}", produce_sync %>
+</div>
+<% produce_many_sync = "produce_many_sync" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "production_strategy", produce_many_sync, checked: @production_strategy == produce_many_sync, id: "production_strategy_#{produce_many_sync}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{produce_many_sync}", produce_many_sync %>
+</div>
+<% produce_async = "produce_async" %>
+<div class="flex items-center mb-1 mt-4">
+  <%= radio_button_tag "production_strategy", produce_async, checked: @production_strategy == produce_async, id: "production_strategy_#{produce_async}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{produce_async}", produce_async %>
+</div>
+<% produce_many_async = "produce_many_async" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "production_strategy", produce_many_async, checked: @production_strategy == produce_many_async, id: "production_strategy_#{produce_many_async}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{produce_many_async}", produce_many_async %>
+</div>
+<% buffer = "buffer" %>
+<div class="flex items-center mb-1 mt-4">
+  <%= radio_button_tag "production_strategy", buffer, checked: @production_strategy == buffer, id: "production_strategy_#{buffer}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{buffer}", buffer %>
+</div>
+<% buffer_many = "buffer_many" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "production_strategy", buffer_many, checked: @production_strategy == buffer_many, id: "production_strategy_#{buffer_many}", class: "mr-2" %>
+  <%= label_tag "production_strategy_#{buffer_many}", buffer_many %>
+</div>
+<% flush_sync = "flush_sync" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "flush_type", flush_sync, checked: @flush_type == flush_sync, id: "flush_type_#{flush_sync}", class: "mr-2" %>
+  <%= label_tag "flush_type_#{flush_sync}", flush_sync %>
+</div>
+<% flush_async = "flush_async" %>
+<div class="flex items-center mb-1">
+  <%= radio_button_tag "flush_type", flush_async, checked: @flush_type == flush_async, id: "flush_type_#{flush_async}", class: "mr-2" %>
+  <%= label_tag "flush_type_#{flush_async}", flush_async %>
+</div>
