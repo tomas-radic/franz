@@ -1,5 +1,4 @@
 class BufferManyJob < BaseProducerJob
-
   def perform(*args, **kwargs)
     super(*args, **kwargs)
   end

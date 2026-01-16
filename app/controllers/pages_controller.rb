@@ -1,5 +1,4 @@
 class PagesController < ApplicationController
-
   DEFAULT_PRODUCTION_STRATEGY = "buffer_many"
   DEFAULT_FLUSH_TYPE = "flush_async"
   def control_panel

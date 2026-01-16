@@ -1,5 +1,4 @@
 class ProduceManySyncJob < BaseProducerJob
-
   def perform(*args, **kwargs)
     super(*args, **kwargs)
   end
