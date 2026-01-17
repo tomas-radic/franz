@@ -36,15 +36,15 @@ class PagesController < ApplicationController
 
     case @production_strategy
     when "produce_sync"
-      # Do nothing
+      ProduceSyncJob.perform_later(message, options)
     when "produce_many_sync"
       ProduceManySyncJob.perform_later(message, options)
     when "produce_async"
-      # Do nothing
+      ProduceAsyncJob.perform_later(message, options)
     when "produce_many_async"
-      # Do nothing
+      ProduceManyAsyncJob.perform_later(message, options)
     when "buffer"
-      # Do nothing
+      BufferJob.perform_later(message, options)
     when "buffer_many"
       BufferManyJob.perform_later(message, options)
     end

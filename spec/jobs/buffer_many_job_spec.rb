@@ -30,7 +30,7 @@ RSpec.describe BufferManyJob, type: :job do
 
     context "when flush threshold count is reached" do
       it "flushes the producer (sync)" do
-        expect(producer).to receive(:flush_sync)
+        expect(producer).to receive(:flush_sync).twice
 
         described_class.new.perform(
           message,
@@ -42,7 +42,7 @@ RSpec.describe BufferManyJob, type: :job do
       end
 
       it "flushes the producer (async)" do
-        expect(producer).to receive(:flush_async)
+        expect(producer).to receive(:flush_async).twice
 
         described_class.new.perform(
           message,
@@ -55,8 +55,8 @@ RSpec.describe BufferManyJob, type: :job do
     end
 
     context "when flush threshold count is not reached" do
-      it "flushes the producer (sync)" do
-        expect(producer).not_to receive(:flush_sync)
+      it "flushes the producer (sync) only at the end" do
+        expect(producer).to receive(:flush_sync).once
 
         described_class.new.perform(
           message,
@@ -67,8 +67,8 @@ RSpec.describe BufferManyJob, type: :job do
         )
       end
 
-      it "flushes the producer (async)" do
-        expect(producer).not_to receive(:flush_async)
+      it "flushes the producer (async) only at the end" do
+        expect(producer).to receive(:flush_async).once
 
         described_class.new.perform(
           message,
@@ -86,8 +86,8 @@ RSpec.describe BufferManyJob, type: :job do
         allow(Time).to receive(:now).and_return(Time.now, Time.now + 10.seconds)
       end
 
-      it "flushes the producer" do
-        expect(producer).to receive(:flush_sync)
+      it "flushes the producer twice (once in loop, once at the end)" do
+        expect(producer).to receive(:flush_sync).twice
 
         described_class.new.perform(
           message,
@@ -105,8 +105,8 @@ RSpec.describe BufferManyJob, type: :job do
         allow(Time).to receive(:now).and_return(Time.now, Time.now + 3.seconds)
       end
 
-      it "does not flush the producer" do
-        expect(producer).not_to receive(:flush_sync)
+      it "flushes the producer only at the end" do
+        expect(producer).to receive(:flush_sync).once
 
         described_class.new.perform(
           message,

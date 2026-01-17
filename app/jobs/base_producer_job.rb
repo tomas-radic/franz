@@ -28,6 +28,7 @@ class BaseProducerJob < ApplicationJob
       end
     end
 
+    flush_buffer
     log_report
   end
 
@@ -50,6 +51,12 @@ class BaseProducerJob < ApplicationJob
 
   def messages
     raise NotImplementedError
+  end
+
+  def flush_buffer
+    @flush_type == "async" ? Karafka.producer.flush_async : Karafka.producer.flush_sync
+    @last_flush_time = Time.now
+    @produced_since_last_flush = 0
   end
 
   def log_report
