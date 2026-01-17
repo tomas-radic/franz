@@ -5,6 +5,7 @@ RSpec.describe "Pages", type: :request do
     subject { get pages_control_panel_path }
 
     it "returns http success" do
+      allow(BaseProducerJob).to receive(:started?).and_return(false)
       subject
 
       expect(response).to have_http_status(:success)
