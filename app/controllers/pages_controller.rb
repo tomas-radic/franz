@@ -24,6 +24,13 @@ class PagesController < ApplicationController
     end
 
     message = { topic: @topic, payload: { content: @payload }.to_json }
+    options = {
+      messages_per_group: @messages_per_group,
+      per_second: @productions_per_second,
+      flush_threshold_seconds: @flush_threshold_seconds,
+      flush_threshold_count: @flush_threshold_count,
+      flush_type: @flush_type
+    }
 
     BaseProducerJob.start!
 
@@ -31,12 +38,7 @@ class PagesController < ApplicationController
     when "produce_sync"
       # Do nothing
     when "produce_many_sync"
-      ProduceManySyncJob.perform_later(message,
-                                       messages_per_group: @messages_per_group,
-                                       per_second: @productions_per_second,
-                                       flush_threshold_seconds: @flush_threshold_seconds,
-                                       flush_threshold_count: @flush_threshold_count,
-                                       flush_type: @flush_type)
+      ProduceManySyncJob.perform_later(message, options)
     when "produce_async"
       # Do nothing
     when "produce_many_async"
@@ -44,12 +46,7 @@ class PagesController < ApplicationController
     when "buffer"
       # Do nothing
     when "buffer_many"
-      BufferManyJob.perform_later(message,
-                                  messages_per_group: @messages_per_group,
-                                  per_second: @productions_per_second,
-                                  flush_threshold_seconds: @flush_threshold_seconds,
-                                  flush_threshold_count: @flush_threshold_count,
-                                  flush_type: @flush_type)
+      BufferManyJob.perform_later(message, options)
     end
 
 

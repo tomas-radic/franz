@@ -33,11 +33,13 @@ RSpec.describe "Pages", type: :request do
       expect(ProduceManySyncJob).to(
         receive(:perform_later).with(
           { topic: "topic3", payload: { content: params["payload"] }.to_json },
-          messages_per_group: params["messages_per_group"].to_i,
-          per_second: params["productions_per_second"].to_i,
-          flush_threshold_seconds: params["flush_threshold_seconds"].to_i,
-          flush_threshold_count: params["flush_threshold_count"].to_i,
-          flush_type: params["flush_type"]))
+          {
+            messages_per_group: params["messages_per_group"].to_i,
+            per_second: params["productions_per_second"].to_i,
+            flush_threshold_seconds: params["flush_threshold_seconds"].to_i,
+            flush_threshold_count: params["flush_threshold_count"].to_i,
+            flush_type: params["flush_type"]
+          }))
 
       subject
 

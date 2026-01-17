@@ -4,17 +4,17 @@ class BaseProducerJob < ApplicationJob
   STARTED_SINCE_KEY = "buffer_producer:started_since".freeze
   BASE_PRODUCER_INTERVAL = 1.second
 
-  def perform(message, messages_per_group: 10, per_second: 1,
-              flush_threshold_seconds: 3, flush_threshold_count: 1000, flush_type:)
+  def perform(message, options = {})
     # self.class.start! - controller to call this because it may read started? faster than job is triggered
 
     @message = message
-    @messages_per_group = messages_per_group
-    @flush_threshold_seconds = flush_threshold_seconds
-    @flush_threshold_count = flush_threshold_count
-    @flush_type = flush_type
+    @messages_per_group = options[:messages_per_group] || 10
+    @flush_threshold_seconds = options[:flush_threshold_seconds] || 10
+    @flush_threshold_count = options[:flush_threshold_count] || 1000
+    @flush_type = options[:flush_type] || "flush_async"
     @last_flush_time = Time.now
     @produced_since_last_flush = 0
+    per_second = options[:per_second] || 1
 
     init_counters
 

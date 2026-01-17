@@ -1,6 +1,6 @@
 class BufferManyJob < BaseProducerJob
-  def perform(*args, **kwargs)
-    super(*args, **kwargs)
+  def perform(message, options = {})
+    super(message, options)
   end
 
   private
