@@ -10,14 +10,14 @@ RSpec.describe ProduceManySyncJob, type: :job do
     before do
       allow(Karafka).to receive(:producer).and_return(producer)
       allow(producer).to receive(:produce_many_sync)
-      
+
       # Allow the loop to run once
       allow(BaseProducerJob).to receive(:started?).and_return(true, false)
     end
 
     it "produces messages and increments counters" do
       expect(producer).to receive(:produce_many_sync).with(Array.new(messages_per_group, message))
-      
+
       described_class.new.perform(
         message,
         messages_per_group: messages_per_group,
@@ -28,7 +28,7 @@ RSpec.describe ProduceManySyncJob, type: :job do
 
     it "logs the report after finishing" do
       expect(Rails.logger).to receive(:info).with(/Produced 1 groups per 2 messages by ProduceManySyncJob/)
-      
+
       described_class.new.perform(
         message,
         messages_per_group: messages_per_group,

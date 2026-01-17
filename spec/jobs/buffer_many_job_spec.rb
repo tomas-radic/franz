@@ -12,14 +12,14 @@ RSpec.describe BufferManyJob, type: :job do
       allow(producer).to receive(:buffer_many)
       allow(producer).to receive(:flush_sync)
       allow(producer).to receive(:flush_async)
-      
+
       # Allow the loop to run once by default
       allow(BaseProducerJob).to receive(:started?).and_return(true, false)
     end
 
     it "buffers messages" do
       expect(producer).to receive(:buffer_many).with(Array.new(messages_per_group, message))
-      
+
       described_class.new.perform(
         message,
         messages_per_group: messages_per_group,
@@ -31,7 +31,7 @@ RSpec.describe BufferManyJob, type: :job do
     context "when flush threshold count is reached" do
       it "flushes the producer (sync)" do
         expect(producer).to receive(:flush_sync)
-        
+
         described_class.new.perform(
           message,
           messages_per_group: messages_per_group,
@@ -43,7 +43,7 @@ RSpec.describe BufferManyJob, type: :job do
 
       it "flushes the producer (async)" do
         expect(producer).to receive(:flush_async)
-        
+
         described_class.new.perform(
           message,
           messages_per_group: messages_per_group,
@@ -88,7 +88,7 @@ RSpec.describe BufferManyJob, type: :job do
 
       it "flushes the producer" do
         expect(producer).to receive(:flush_sync)
-        
+
         described_class.new.perform(
           message,
           messages_per_group: messages_per_group,
@@ -120,7 +120,7 @@ RSpec.describe BufferManyJob, type: :job do
 
     it "logs the report after finishing" do
       expect(Rails.logger).to receive(:info).with(/Produced 1 groups per 2 messages by BufferManyJob/)
-      
+
       described_class.new.perform(
         message,
         messages_per_group: messages_per_group,
