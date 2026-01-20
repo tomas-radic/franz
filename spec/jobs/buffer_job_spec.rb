@@ -68,6 +68,72 @@ RSpec.describe BufferJob, type: :job do
       end
     end
 
+    context "when flush threshold count is reached" do
+      it "flushes the producer (sync)" do
+        expect(producer).to receive(:flush_sync).twice
+
+        described_class.new.perform(
+          message,
+          per_second: per_second,
+          flush_threshold_count: 1,
+          flush_type: 'sync'
+        )
+      end
+
+      it "flushes the producer (async)" do
+        expect(producer).to receive(:flush_async).twice
+
+        described_class.new.perform(
+          message,
+          per_second: per_second,
+          flush_threshold_count: 1,
+          flush_type: 'async'
+        )
+      end
+    end
+
+    context "when flush threshold seconds is not reached" do
+      before do
+        # Fast-forward time
+        allow(Time).to receive(:now).and_return(Time.now, Time.now + 3.seconds)
+      end
+
+      it "flushes the producer only at the end" do
+        expect(producer).to receive(:flush_sync).once
+
+        described_class.new.perform(
+          message,
+          per_second: per_second,
+          flush_threshold_seconds: 5,
+          flush_type: 'sync'
+        )
+      end
+    end
+
+    context "when flush threshold count is not reached" do
+      it "flushes the producer (sync) only at the end" do
+        expect(producer).to receive(:flush_sync).once
+
+        described_class.new.perform(
+          message,
+          per_second: per_second,
+          flush_threshold_count: 4,
+          flush_type: 'sync'
+        )
+      end
+
+      it "flushes the producer (async) only at the end" do
+        expect(producer).to receive(:flush_async).once
+
+        described_class.new.perform(
+          message,
+          per_second: per_second,
+          flush_threshold_count: 4,
+          flush_type: 'async'
+        )
+      end
+    end
+
     it "logs the report after finishing" do
       expect(Rails.logger).to receive(:info).with(/Produced 1 messages by BufferJob/)
 
