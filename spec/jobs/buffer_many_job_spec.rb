@@ -12,6 +12,7 @@ RSpec.describe BufferManyJob, type: :job do
       allow(producer).to receive(:buffer_many)
       allow(producer).to receive(:flush_sync)
       allow(producer).to receive(:flush_async)
+      allow(RefreshProgressPanelJob).to receive(:perform_later)
 
       # Allow the loop to run once by default
       allow(BaseProducerJob).to receive(:started?).and_return(true, false)

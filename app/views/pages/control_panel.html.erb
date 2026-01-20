@@ -80,4 +80,9 @@
     After clicking, keep your Karafka server running to see
     consumption logs in Rails log output.
   </p>
+
+  <%= turbo_stream_from "progress" %>
+  <div id="progress-panel">
+    <%= render partial: "pages/progress_panel", locals: { produced_total: 0, produced_since_last_flush: 0, seconds: 0 } %>
+  </div>
 </div>

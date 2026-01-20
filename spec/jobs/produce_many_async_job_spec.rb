@@ -11,6 +11,7 @@ RSpec.describe ProduceManyAsyncJob, type: :job do
       allow(Karafka).to receive(:producer).and_return(producer)
       allow(producer).to receive(:produce_many_async)
       allow(producer).to receive(:flush_async)
+      allow(RefreshProgressPanelJob).to receive(:perform_later)
 
       # Allow the loop to run once
       allow(BaseProducerJob).to receive(:started?).and_return(true, false)
