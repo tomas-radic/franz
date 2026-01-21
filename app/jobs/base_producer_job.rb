@@ -16,7 +16,7 @@ class BaseProducerJob < ApplicationJob
     @flush_type = options[:flush_type] || "flush_async"
     @last_flush_time = @start_time
     @last_refresh_time = @start_time
-    @productions_since_last_flush = 0
+    @messages_since_last_flush = 0
     per_second = options[:per_second] || 1
 
     init_counters
@@ -35,21 +35,16 @@ class BaseProducerJob < ApplicationJob
         reset_counters
       end
     end
-
-    flush_buffer
-    refresh_progress_panel
-    log_report
   end
 
   private
 
   def produce
-    @productions_count += 1
     @productions_per_second += 1
   end
 
   def init_counters
-    @productions_count = 0
+    @messages_count = 0
     @productions_per_second = 0
     @next_produce_time = Time.now + BaseProducerJob::BASE_PRODUCER_INTERVAL
   end
@@ -63,24 +58,18 @@ class BaseProducerJob < ApplicationJob
     raise NotImplementedError
   end
 
-  def flush_buffer
-    @flush_type == "async" ? Karafka.producer.flush_async : Karafka.producer.flush_sync
-    @last_flush_time = Time.now
-    @productions_since_last_flush = 0
-  end
-
   def time_to_refresh?
     (Time.now - @last_refresh_time) > REFRESH_INTERVAL
   end
 
   def refresh_progress_panel
-    RefreshProgressPanelJob.perform_later(productions_count: @productions_count,
-                                          productions_since_last_flush: @productions_since_last_flush,
+    RefreshProgressPanelJob.perform_later(messages_count: @messages_count,
+                                          messages_since_last_flush: @messages_since_last_flush,
                                           start_time: @start_time)
   end
 
   def log_report
-    raise NotImplementedError
+    Rails.logger.info("Produced #{@messages_count} messages by #{self.class}")
   end
 
   def self.started?

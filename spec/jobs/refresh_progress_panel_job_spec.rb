@@ -6,12 +6,12 @@ RSpec.describe RefreshProgressPanelJob, type: :job do
       "progress",
       target: "progress-panel",
       partial: "pages/progress_panel",
-      locals: hash_including(productions_count: 100, productions_since_last_flush: 10, seconds: kind_of(Numeric))
+      locals: hash_including(messages_count: 100, messages_since_last_flush: 10, seconds: kind_of(Numeric))
     )
 
     RefreshProgressPanelJob.perform_now(
-      productions_count: 100,
-      productions_since_last_flush: 10,
+      messages_count: 100,
+      messages_since_last_flush: 10,
       start_time: Time.now - 5.seconds
     )
   end

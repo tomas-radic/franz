@@ -30,7 +30,7 @@ RSpec.describe ProduceManySyncJob, type: :job do
     end
 
     it "logs the report after finishing" do
-      expect(Rails.logger).to receive(:info).with(/Produced 1 groups per 2 messages by ProduceManySyncJob/)
+      expect(Rails.logger).to receive(:info).with(/Produced 2 messages by ProduceManySyncJob/)
 
       described_class.new.perform(
         message,

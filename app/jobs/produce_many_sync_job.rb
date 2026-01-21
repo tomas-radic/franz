@@ -3,16 +3,16 @@ class ProduceManySyncJob < BaseProducerJob
 
   def perform(message, options = {})
     super(message, options)
+
+    refresh_progress_panel
+    log_report
   end
 
   private
 
   def produce
     Karafka.producer.produce_many_sync(messages)
+    @messages_count += messages.count
     super
-  end
-
-  def log_report
-    Rails.logger.info("Produced #{@productions_count} groups per #{@messages_per_production} messages by #{self.class}")
   end
 end

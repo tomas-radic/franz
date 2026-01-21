@@ -120,7 +120,7 @@ RSpec.describe BufferManyJob, type: :job do
     end
 
     it "logs the report after finishing" do
-      expect(Rails.logger).to receive(:info).with(/Produced 1 groups per 2 messages by BufferManyJob/)
+      expect(Rails.logger).to receive(:info).with(/Produced 2 messages by BufferManyJob/)
 
       described_class.new.perform(
         message,
