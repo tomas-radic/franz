@@ -1,4 +1,6 @@
 class ProduceManySyncJob < BaseProducerJob
+  include MassProduction
+
   def perform(message, options = {})
     super(message, options)
   end
@@ -7,17 +9,10 @@ class ProduceManySyncJob < BaseProducerJob
 
   def produce
     Karafka.producer.produce_many_sync(messages)
-    @produced_total += 1
-    @produced_per_second += 1
-  end
-
-  def messages
-    @messages ||= Array.new(@messages_per_group) do
-      @message
-    end
+    super
   end
 
   def log_report
-    Rails.logger.info("Produced #{@produced_total} groups per #{@messages_per_group} messages by #{self.class}")
+    Rails.logger.info("Produced #{@productions_count} groups per #{@messages_per_production} messages by #{self.class}")
   end
 end

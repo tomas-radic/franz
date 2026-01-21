@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe BufferManyJob, type: :job do
   describe "#perform" do
     let(:message) { { topic: 'test', payload: 'hello' } }
-    let(:messages_per_group) { 2 }
+    let(:messages_per_production) { 2 }
     let(:per_second) { 1 }
     let(:producer) { double('producer') }
 
@@ -19,11 +19,11 @@ RSpec.describe BufferManyJob, type: :job do
     end
 
     it "buffers messages" do
-      expect(producer).to receive(:buffer_many).with(Array.new(messages_per_group, message))
+      expect(producer).to receive(:buffer_many).with(Array.new(messages_per_production, message))
 
       described_class.new.perform(
         message,
-        messages_per_group: messages_per_group,
+        messages_per_production: messages_per_production,
         per_second: per_second,
         flush_type: 'sync'
       )
@@ -35,7 +35,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_count: 1,
           flush_type: 'sync'
@@ -47,7 +47,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_count: 1,
           flush_type: 'async'
@@ -61,7 +61,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_count: 4,
           flush_type: 'sync'
@@ -73,7 +73,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_count: 4,
           flush_type: 'async'
@@ -92,7 +92,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_seconds: 5,
           flush_type: 'sync'
@@ -111,7 +111,7 @@ RSpec.describe BufferManyJob, type: :job do
 
         described_class.new.perform(
           message,
-          messages_per_group: messages_per_group,
+          messages_per_production: messages_per_production,
           per_second: per_second,
           flush_threshold_seconds: 5,
           flush_type: 'sync'
@@ -124,7 +124,7 @@ RSpec.describe BufferManyJob, type: :job do
 
       described_class.new.perform(
         message,
-        messages_per_group: messages_per_group,
+        messages_per_production: messages_per_production,
         per_second: per_second,
         flush_type: 'sync'
       )

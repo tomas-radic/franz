@@ -21,3 +21,7 @@ html {
 .color-primary1 {
     color: var(--primary1-color);
 }
+
+.box {
+    background-color: var(--environment-color);
+}

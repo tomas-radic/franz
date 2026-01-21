@@ -9,7 +9,7 @@ class PagesController < ApplicationController
     @payload = flash[:payload].presence || Faker::Lorem.sentence
 
     @production_strategy = flash[:production_strategy].presence || params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_group = flash[:messages_per_group].presence || params[:messages_per_group].presence || 10
+    @messages_per_production = flash[:messages_per_production].presence || params[:messages_per_production].presence || 10
     @productions_per_second = flash[:productions_per_second].presence || params[:productions_per_second].presence || 10
     @flush_threshold_seconds = flash[:flush_threshold_seconds].presence || params[:flush_threshold_seconds].presence || 10
     @flush_threshold_count = flash[:flush_threshold_count].presence || params[:flush_threshold_count].presence || 1000
@@ -25,7 +25,7 @@ class PagesController < ApplicationController
 
     message = { topic: @topic, payload: { content: @payload }.to_json }
     options = {
-      messages_per_group: @messages_per_group,
+      messages_per_production: @messages_per_production,
       per_second: @productions_per_second,
       flush_threshold_seconds: @flush_threshold_seconds,
       flush_threshold_count: @flush_threshold_count,
@@ -48,8 +48,6 @@ class PagesController < ApplicationController
     when "buffer_many"
       BufferManyJob.perform_later(message, options)
     end
-
-
 
     redirect_to pages_control_panel_path
   end
@@ -91,7 +89,7 @@ class PagesController < ApplicationController
     @topic = params[:topic]
     @payload = params[:payload].presence || Faker::Lorem.sentence
     @production_strategy = params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_group = params[:messages_per_group].to_i
+    @messages_per_production = params[:messages_per_production].to_i
     @productions_per_second = params[:productions_per_second].presence.to_i
     @flush_threshold_seconds = params[:flush_threshold_seconds].presence.to_i
     @flush_threshold_count = params[:flush_threshold_count].presence.to_i
@@ -102,7 +100,7 @@ class PagesController < ApplicationController
     flash[:topic] = @topic
     flash[:payload] = @payload
     flash[:production_strategy] = @production_strategy
-    flash[:messages_per_group] = @messages_per_group
+    flash[:messages_per_production] = @messages_per_production
     flash[:productions_per_second] = @productions_per_second
     flash[:flush_threshold_seconds] = @flush_threshold_seconds
     flash[:flush_threshold_count] = @flush_threshold_count

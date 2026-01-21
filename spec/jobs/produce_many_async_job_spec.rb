@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe ProduceManyAsyncJob, type: :job do
   describe "#perform" do
     let(:message) { { topic: 'test', payload: 'hello' } }
-    let(:messages_per_group) { 2 }
+    let(:messages_per_production) { 2 }
     let(:per_second) { 1 }
     let(:producer) { double('producer') }
 
@@ -18,11 +18,11 @@ RSpec.describe ProduceManyAsyncJob, type: :job do
     end
 
     it "produces messages and increments counters" do
-      expect(producer).to receive(:produce_many_async).with(Array.new(messages_per_group, message))
+      expect(producer).to receive(:produce_many_async).with(Array.new(messages_per_production, message))
 
       described_class.new.perform(
         message,
-        messages_per_group: messages_per_group,
+        messages_per_production: messages_per_production,
         per_second: per_second,
         flush_type: 'async'
       )
@@ -33,7 +33,7 @@ RSpec.describe ProduceManyAsyncJob, type: :job do
 
       described_class.new.perform(
         message,
-        messages_per_group: messages_per_group,
+        messages_per_production: messages_per_production,
         per_second: per_second,
         flush_type: 'async'
       )

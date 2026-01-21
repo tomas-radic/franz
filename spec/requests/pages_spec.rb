@@ -20,7 +20,7 @@ RSpec.describe "Pages", type: :request do
         "topic" => "topic3",
         "payload" => "Quam consequuntur molestias ex.",
         "production_strategy" => "produce_many_sync",
-        "messages_per_group" => "3",
+        "messages_per_production" => "3",
         "productions_per_second" => "2",
         "flush_threshold_seconds" => "10",
         "flush_threshold_count" => "1000",
@@ -35,7 +35,7 @@ RSpec.describe "Pages", type: :request do
         receive(:perform_later).with(
           { topic: "topic3", payload: { content: params["payload"] }.to_json },
           {
-            messages_per_group: params["messages_per_group"].to_i,
+            messages_per_production: params["messages_per_production"].to_i,
             per_second: params["productions_per_second"].to_i,
             flush_threshold_seconds: params["flush_threshold_seconds"].to_i,
             flush_threshold_count: params["flush_threshold_count"].to_i,
@@ -66,7 +66,7 @@ RSpec.describe "Pages", type: :request do
         "topic" => "topic3",
         "payload" => "Quam consequuntur molestias ex.",
         "production_strategy" => "produce_many_sync",
-        "messages_per_group" => "3",
+        "messages_per_production" => "3",
         "productions_per_second" => "2",
         "flush_threshold_seconds" => "10",
         "flush_threshold_count" => "1000",

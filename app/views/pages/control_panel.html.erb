@@ -33,7 +33,7 @@
       <div class="flex">
         <div class="px-4">
           <h2 class="font-semibold mb-2">Messages per group</h2>
-          <%= number_field_tag :messages_per_group, @messages_per_group, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+          <%= number_field_tag :messages_per_production, @messages_per_production, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
         </div>
         <div class="px-4">
           <h2 class="font-semibold mb-2">Productions per second</h2>
@@ -49,18 +49,6 @@
         </div>
       </div>
     </div>
-
-
-  <% end %>
-
-  <%= form_with url: stop_producer_path, method: :post, class: "mt-2", id: "stop-form" do %>
-    <%= hidden_field_tag :topic, @topic %>
-    <%= hidden_field_tag :payload, @payload %>
-    <%= hidden_field_tag :production_strategy, @production_strategy %>
-    <%= hidden_field_tag :messages_per_group, @messages_per_group %>
-    <%= hidden_field_tag :productions_per_second, @productions_per_second %>
-    <%= hidden_field_tag :flush_threshold_seconds, @flush_threshold_seconds %>
-    <%= hidden_field_tag :flush_threshold_count, @flush_threshold_count %>
   <% end %>
 
   <div class="mt-6">
@@ -71,7 +59,20 @@
                    form: "stop-form" %>
   </div>
 
-  <%= @producer_started ? content_tag(:p, class: "text-green-600 my-2") { "STARTED" } : content_tag(:p, class: "text-red-600 my-2") { "STOPPED" } %>
+  <%= turbo_frame_tag "stop-controls" do %>
+    <%= form_with url: stop_producer_path, method: :post, class: "mt-2", id: "stop-form" do %>
+      <%= hidden_field_tag :topic, @topic %>
+      <%= hidden_field_tag :payload, @payload %>
+      <%= hidden_field_tag :production_strategy, @production_strategy %>
+      <%= hidden_field_tag :flush_type, @flush_type %>
+      <%= hidden_field_tag :messages_per_production, @messages_per_production %>
+      <%= hidden_field_tag :productions_per_second, @productions_per_second %>
+      <%= hidden_field_tag :flush_threshold_seconds, @flush_threshold_seconds %>
+      <%= hidden_field_tag :flush_threshold_count, @flush_threshold_count %>
+      <%= @producer_started ? content_tag(:p, class: "text-green-600 my-2") { "STARTED" } : content_tag(:p, class: "text-red-600 my-2") { "STOPPED" } %>
+    <% end %>
+  <% end %>
+
   <% if notice.present? %>
     <p class="mt-4 text-green-600 font-medium"><%= notice %></p>
   <% end %>
@@ -83,6 +84,6 @@
 
   <%= turbo_stream_from "progress" %>
   <div id="progress-panel">
-    <%= render partial: "pages/progress_panel", locals: { produced_total: 0, produced_since_last_flush: 0, seconds: 0 } %>
+    <%= render partial: "pages/progress_panel", locals: { productions_count: 0, productions_since_last_flush: 0, seconds: 0 } %>
   </div>
 </div>

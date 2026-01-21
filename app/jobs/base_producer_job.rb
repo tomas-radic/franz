@@ -10,19 +10,19 @@ class BaseProducerJob < ApplicationJob
 
     @start_time = Time.now
     @message = message
-    @messages_per_group = options[:messages_per_group] || 10
+    @messages_per_production = options[:messages_per_production] || 10
     @flush_threshold_seconds = options[:flush_threshold_seconds] || 10
     @flush_threshold_count = options[:flush_threshold_count] || 1000
     @flush_type = options[:flush_type] || "flush_async"
     @last_flush_time = @start_time
     @last_refresh_time = @start_time
-    @produced_since_last_flush = 0
+    @productions_since_last_flush = 0
     per_second = options[:per_second] || 1
 
     init_counters
 
     while BaseProducerJob.started? do
-      if @produced_per_second < per_second
+      if @productions_per_second < per_second
         produce
 
         if time_to_refresh?
@@ -44,18 +44,19 @@ class BaseProducerJob < ApplicationJob
   private
 
   def produce
-    raise NotImplementedError
+    @productions_count += 1
+    @productions_per_second += 1
   end
 
   def init_counters
-    @produced_total = 0
-    @produced_per_second = 0
+    @productions_count = 0
+    @productions_per_second = 0
     @next_produce_time = Time.now + BaseProducerJob::BASE_PRODUCER_INTERVAL
   end
 
   def reset_counters
     @next_produce_time += BaseProducerJob::BASE_PRODUCER_INTERVAL
-    @produced_per_second = 0
+    @productions_per_second = 0
   end
 
   def messages
@@ -65,7 +66,7 @@ class BaseProducerJob < ApplicationJob
   def flush_buffer
     @flush_type == "async" ? Karafka.producer.flush_async : Karafka.producer.flush_sync
     @last_flush_time = Time.now
-    @produced_since_last_flush = 0
+    @productions_since_last_flush = 0
   end
 
   def time_to_refresh?
@@ -73,8 +74,8 @@ class BaseProducerJob < ApplicationJob
   end
 
   def refresh_progress_panel
-    RefreshProgressPanelJob.perform_later(produced_total: @produced_total,
-                                          produced_since_last_flush: @produced_since_last_flush,
+    RefreshProgressPanelJob.perform_later(productions_count: @productions_count,
+                                          productions_since_last_flush: @productions_since_last_flush,
                                           start_time: @start_time)
   end
 
