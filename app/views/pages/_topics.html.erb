@@ -1,0 +1,9 @@
+<div class="pl-4">
+  <h2 class="font-semibold mb-2">Topic</h2>
+  <% topics.each do |topic| %>
+    <div class="flex items-center mb-1">
+      <%= radio_button_tag "topic", topic, checked: current_topic == topic, id: "topic_#{topic}", class: "mr-2" %>
+      <%= label_tag "topic_#{topic}", topic %>
+    </div>
+  <% end %>
+</div>

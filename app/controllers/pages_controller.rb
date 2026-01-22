@@ -35,6 +35,8 @@ class PagesController < ApplicationController
     BaseProducerJob.start!
 
     case @production_strategy
+    when "publish"
+      PublishJob.perform_later(message, options)
     when "produce_sync"
       ProduceSyncJob.perform_later(message, options)
     when "produce_many_sync"
