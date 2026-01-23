@@ -66,6 +66,9 @@ defaults:
     - topic3
 ```
 
+**RSpec configuration stubs**:
+You need to provide credentials config values for RSpec in `spec/rails_helper.rb` file - `stub_credentials` method.
+
 ### 4. Run the Application
 
 To start the Rails server, the Tailwind CSS watcher, and Sidekiq simultaneously, use the provided development script:

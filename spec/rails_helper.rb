@@ -15,7 +15,7 @@ require 'rspec/rails'
 # of increasing the boot-up time by auto-requiring all files in the support
 # directory. Alternatively, in the individual `*_spec.rb` files, manually
 # require only the support files necessary.
-# Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }
+Dir[Rails.root.join('spec', 'support', '**', '*.rb')].each { |f| require f }
 
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
@@ -55,4 +55,20 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+
+  config.include CredentialsHelper
+
+  config.before(:each) do
+    stub_credentials(
+      defaults: {
+        production_strategy: 'buffer_many',
+        flush_type: 'flush_async',
+        messages_per_production: 10,
+        productions_per_second: 10,
+        flush_threshold_seconds: 10,
+        flush_threshold_count: 1000,
+        kafka_topics: %w[topic1 topic2 topic3]
+      }
+    )
+  end
 end
