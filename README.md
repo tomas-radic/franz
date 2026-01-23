@@ -99,7 +99,6 @@ bundle exec karafka server
 
 - `app/consumers/`: Contains Karafka consumer logic.
 - `app/jobs/`: Contains background jobs (e.g., producer jobs).
-- `app/services/`: Contains Kafka producer services.
 - `config/credentials.yml.enc`: Configures the available Kafka topics and default producer settings.
 - `karafka.rb`: Main configuration and routing for the Karafka framework.
 - `docker-compose.yml`: Defines the infrastructure services.
