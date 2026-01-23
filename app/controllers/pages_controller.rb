@@ -1,6 +1,10 @@
 class PagesController < ApplicationController
   DEFAULT_PRODUCTION_STRATEGY = "buffer_many"
   DEFAULT_FLUSH_TYPE = "flush_async"
+  DEFAULT_MESSAGES_PER_PRODUCTION = 10
+  DEFAULT_PRODUCTIONS_PER_SECOND = 10
+  DEFAULT_FLUSH_THRESHOLD_SECONDS = 10
+  DEFAULT_FLUSH_THRESHOLD_COUNT = 1000
   def control_panel
     @producer_started = BaseProducerJob.started?
 
@@ -9,10 +13,10 @@ class PagesController < ApplicationController
     @payload = flash[:payload].presence || Faker::Lorem.sentence
 
     @production_strategy = flash[:production_strategy].presence || params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_production = flash[:messages_per_production].presence || params[:messages_per_production].presence || 10
-    @productions_per_second = flash[:productions_per_second].presence || params[:productions_per_second].presence || 10
-    @flush_threshold_seconds = flash[:flush_threshold_seconds].presence || params[:flush_threshold_seconds].presence || 10
-    @flush_threshold_count = flash[:flush_threshold_count].presence || params[:flush_threshold_count].presence || 1000
+    @messages_per_production = flash[:messages_per_production].presence || params[:messages_per_production].presence || DEFAULT_MESSAGES_PER_PRODUCTION
+    @productions_per_second = flash[:productions_per_second].presence || params[:productions_per_second].presence || DEFAULT_PRODUCTIONS_PER_SECOND
+    @flush_threshold_seconds = flash[:flush_threshold_seconds].presence || params[:flush_threshold_seconds].presence || DEFAULT_FLUSH_THRESHOLD_SECONDS
+    @flush_threshold_count = flash[:flush_threshold_count].presence || params[:flush_threshold_count].presence || DEFAULT_FLUSH_THRESHOLD_COUNT
     @flush_type = flash[:flush_type].presence || params[:flush_type].presence || DEFAULT_FLUSH_TYPE
   end
 
@@ -63,38 +67,16 @@ class PagesController < ApplicationController
     redirect_to pages_control_panel_path
   end
 
-  # def produce
-  #   count = messages_to_produce
-  #   @topic = params[:topic]
-  #   @payload = params[:payload].presence || Faker::Lorem.sentence
-  #
-  #   Rails.logger.info("PRODUCING messages (#{count}) to #{@topic} topic")
-  #
-  #   count.times do
-  #     topic = @topic != RANDOM_TOPIC_LABEL ? @topic : Rails.configuration.kafka_topics.sample
-  #     KafkaProducer.publish(
-  #       topic: topic,
-  #       payload: payload_with_time)
-  #   end
-  #
-  #   # Preserve params after redirect
-  #   flash[:topic] = @topic
-  #   flash[:payload] = @payload
-  #
-  #   redirect_to pages_control_panel_path,
-  #               notice: "Produced messages (#{count}) to #{@topic} topic"
-  # end
-
   private
 
   def set_vars_from_params
     @topic = params[:topic]
     @payload = params[:payload].presence || Faker::Lorem.sentence
     @production_strategy = params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_production = params[:messages_per_production].to_i
-    @productions_per_second = params[:productions_per_second].presence.to_i
-    @flush_threshold_seconds = params[:flush_threshold_seconds].presence.to_i
-    @flush_threshold_count = params[:flush_threshold_count].presence.to_i
+    @messages_per_production = params[:messages_per_production].presence&.to_i || DEFAULT_MESSAGES_PER_PRODUCTION
+    @productions_per_second = params[:productions_per_second].presence&.to_i || DEFAULT_PRODUCTIONS_PER_SECOND
+    @flush_threshold_seconds = params[:flush_threshold_seconds].presence&.to_i || DEFAULT_FLUSH_THRESHOLD_SECONDS
+    @flush_threshold_count = params[:flush_threshold_count].presence&.to_i || DEFAULT_FLUSH_THRESHOLD_COUNT
     @flush_type = params[:flush_type].presence || DEFAULT_FLUSH_TYPE
   end
 

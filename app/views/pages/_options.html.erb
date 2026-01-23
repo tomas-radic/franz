@@ -4,13 +4,13 @@
 </div>
 <div class="px-4">
   <h2 class="font-semibold mb-2">Messages at once</h2>
-  <%= number_field_tag :messages_per_production, messages_per_production, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  <%= number_field_tag :messages_per_production, messages_per_production, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500", data: { "form-conditional-target": "messagesPerProduction" } %>
 </div>
 <div class="px-4">
   <h2 class="font-semibold mb-2">Flush threshold seconds</h2>
-  <%= number_field_tag :flush_threshold_seconds, flush_threshold_seconds, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  <%= number_field_tag :flush_threshold_seconds, flush_threshold_seconds, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500", data: { "form-conditional-target": "flushThreshold" } %>
 </div>
 <div class="px-4">
   <h2 class="font-semibold mb-2">Flush threshold count</h2>
-  <%= number_field_tag :flush_threshold_count, flush_threshold_count, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  <%= number_field_tag :flush_threshold_count, flush_threshold_count, min: 1, step: 1, class: "w-24 border border-gray-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500", data: { "form-conditional-target": "flushThreshold" } %>
 </div>

@@ -7,7 +7,7 @@
 </p>
 
 <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
-  <%= form_with url: start_producer_path, method: :post, id: "start-form" do %>
+  <%= form_with url: start_producer_path, method: :post, id: "start-form", data: { controller: "form-conditional" } do %>
     <div class="space-y-4">
 
       <div class="flex">
