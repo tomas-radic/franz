@@ -1,23 +1,17 @@
 class PagesController < ApplicationController
-  DEFAULT_PRODUCTION_STRATEGY = "buffer_many"
-  DEFAULT_FLUSH_TYPE = "flush_async"
-  DEFAULT_MESSAGES_PER_PRODUCTION = 10
-  DEFAULT_PRODUCTIONS_PER_SECOND = 10
-  DEFAULT_FLUSH_THRESHOLD_SECONDS = 10
-  DEFAULT_FLUSH_THRESHOLD_COUNT = 1000
   def control_panel
     @producer_started = BaseProducerJob.started?
 
-    @topics = Rails.configuration.kafka_topics # + [ RANDOM_TOPIC_LABEL ]
+    @topics = Rails.application.credentials.dig(:defaults, :kafka_topics)
     @topic = flash[:topic].presence || params[:topic].presence || @topics.first
     @payload = flash[:payload].presence || Faker::Lorem.sentence
 
-    @production_strategy = flash[:production_strategy].presence || params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_production = flash[:messages_per_production].presence || params[:messages_per_production].presence || DEFAULT_MESSAGES_PER_PRODUCTION
-    @productions_per_second = flash[:productions_per_second].presence || params[:productions_per_second].presence || DEFAULT_PRODUCTIONS_PER_SECOND
-    @flush_threshold_seconds = flash[:flush_threshold_seconds].presence || params[:flush_threshold_seconds].presence || DEFAULT_FLUSH_THRESHOLD_SECONDS
-    @flush_threshold_count = flash[:flush_threshold_count].presence || params[:flush_threshold_count].presence || DEFAULT_FLUSH_THRESHOLD_COUNT
-    @flush_type = flash[:flush_type].presence || params[:flush_type].presence || DEFAULT_FLUSH_TYPE
+    @production_strategy = flash[:production_strategy].presence || params[:production_strategy].presence || Rails.application.credentials.dig(:defaults, :production_strategy)
+    @messages_per_production = flash[:messages_per_production].presence || params[:messages_per_production].presence || Rails.application.credentials.dig(:defaults, :messages_per_production).to_i
+    @productions_per_second = flash[:productions_per_second].presence || params[:productions_per_second].presence || Rails.application.credentials.dig(:defaults, :productions_per_second).to_i
+    @flush_threshold_seconds = flash[:flush_threshold_seconds].presence || params[:flush_threshold_seconds].presence || Rails.application.credentials.dig(:defaults, :flush_threshold_seconds).to_i
+    @flush_threshold_count = flash[:flush_threshold_count].presence || params[:flush_threshold_count].presence || Rails.application.credentials.dig(:defaults, :flush_threshold_count).to_i
+    @flush_type = flash[:flush_type].presence || params[:flush_type].presence || Rails.application.credentials.dig(:defaults, :flush_type)
   end
 
   def start_producer
@@ -39,8 +33,6 @@ class PagesController < ApplicationController
     BaseProducerJob.start!
 
     case @production_strategy
-    when "publish"
-      PublishJob.perform_later(message, options)
     when "produce_sync"
       ProduceSyncJob.perform_later(message, options)
     when "produce_many_sync"
@@ -72,12 +64,12 @@ class PagesController < ApplicationController
   def set_vars_from_params
     @topic = params[:topic]
     @payload = params[:payload].presence || Faker::Lorem.sentence
-    @production_strategy = params[:production_strategy].presence || DEFAULT_PRODUCTION_STRATEGY
-    @messages_per_production = params[:messages_per_production].presence&.to_i || DEFAULT_MESSAGES_PER_PRODUCTION
-    @productions_per_second = params[:productions_per_second].presence&.to_i || DEFAULT_PRODUCTIONS_PER_SECOND
-    @flush_threshold_seconds = params[:flush_threshold_seconds].presence&.to_i || DEFAULT_FLUSH_THRESHOLD_SECONDS
-    @flush_threshold_count = params[:flush_threshold_count].presence&.to_i || DEFAULT_FLUSH_THRESHOLD_COUNT
-    @flush_type = params[:flush_type].presence || DEFAULT_FLUSH_TYPE
+    @production_strategy = params[:production_strategy].presence || Rails.application.credentials.dig(:defaults, :production_strategy)
+    @messages_per_production = params[:messages_per_production].presence&.to_i || Rails.application.credentials.dig(:defaults, :messages_per_production).to_i
+    @productions_per_second = params[:productions_per_second].presence&.to_i || Rails.application.credentials.dig(:defaults, :productions_per_second).to_i
+    @flush_threshold_seconds = params[:flush_threshold_seconds].presence&.to_i || Rails.application.credentials.dig(:defaults, :flush_threshold_seconds).to_i
+    @flush_threshold_count = params[:flush_threshold_count].presence&.to_i || Rails.application.credentials.dig(:defaults, :flush_threshold_count).to_i
+    @flush_type = params[:flush_type].presence || Rails.application.credentials.dig(:defaults, :flush_type)
   end
 
   def preserve_vars_for_redirect

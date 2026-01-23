@@ -1,10 +1,5 @@
 <div>
   <h2 class="font-semibold mb-2">Strategy</h2>
-  <% publish = "publish" %>
-  <div class="flex items-center mb-1">
-    <%= radio_button_tag "production_strategy", publish, checked: @production_strategy == publish, id: "production_strategy_#{publish}", class: "mr-2", data: { action: "change->form-conditional#toggleFields", "form-conditional-target": "strategy" } %>
-    <%= label_tag "production_strategy_#{publish}", publish %>
-  </div>
   <% produce_sync = "produce_sync" %>
   <div class="flex items-center mb-1 mt-4">
     <%= radio_button_tag "production_strategy", produce_sync, checked: @production_strategy == produce_sync, id: "production_strategy_#{produce_sync}", class: "mr-2", data: { action: "change->form-conditional#toggleFields", "form-conditional-target": "strategy" } %>

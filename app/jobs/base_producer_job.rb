@@ -10,9 +10,9 @@ class BaseProducerJob < ApplicationJob
 
     @start_time = Time.now
     @message = message
-    @messages_per_production = options[:messages_per_production] || 10
-    @flush_threshold_seconds = options[:flush_threshold_seconds] || 10
-    @flush_threshold_count = options[:flush_threshold_count] || 1000
+    @messages_per_production = options[:messages_per_production] || Rails.application.credentials.dig(:defaults, :messages_per_production).to_i
+    @flush_threshold_seconds = options[:flush_threshold_seconds] || Rails.application.credentials.dig(:defaults, :flush_threshold_seconds).to_i
+    @flush_threshold_count = options[:flush_threshold_count] || Rails.application.credentials.dig(:defaults, :flush_threshold_count).to_i
     @flush_type = options[:flush_type] || "flush_async"
     @last_flush_time = @start_time
     @last_refresh_time = @start_time
