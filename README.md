@@ -71,7 +71,7 @@ You need to provide credentials config values for RSpec in `spec/rails_helper.rb
 
 ### 4. Run the Application
 
-To start the Rails server, the Tailwind CSS watcher, and Sidekiq simultaneously, use the provided development script:
+To start the Rails server, and the Tailwind CSS watcher simultaneously, use the provided development script:
 
 ```bash
 bin/dev
@@ -80,7 +80,11 @@ bin/dev
 This will start:
 - **Rails Server** at [http://localhost:3000](http://localhost:3000)
 - **Tailwind CSS Watcher** to automatically compile styles.
-- **Sidekiq** to process background jobs.
+
+Run **Sidekiq** in a separate terminal window:
+```bash
+sidekiq
+```
 
 ### 5. Run the Karafka Consumer
 
